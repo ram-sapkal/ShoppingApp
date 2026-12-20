@@ -1,0 +1,55 @@
+# ============================================================
+# Environment & secrets (ALL apps: backend, app, client-web)
+# ============================================================
+.env
+.env.*
+!.env.example
+run-local.ps1
+run-prod.ps1
+*.ps1.local
+**/application-local.yml
+**/application-prod.yml
+**/application-secret*.yml
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+key.properties
+local.properties
+
+# ============================================================
+# Java / Maven / STS (backend)
+# ============================================================
+target/
+*.class
+*.jar
+*.war
+*.log
+.settings/
+.classpath
+.project
+
+# ============================================================
+# Node / Vite (client-web)
+# ============================================================
+node_modules/
+dist/
+.vite/
+
+# ============================================================
+# Flutter / Dart (app)
+# ============================================================
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/build/
+*.iml
+
+# ============================================================
+# IDE & OS
+# ============================================================
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store

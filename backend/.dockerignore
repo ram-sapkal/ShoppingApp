@@ -1,0 +1,14 @@
+target/
+sql/
+.env
+.env.*
+run-*.ps1
+.settings/
+.classpath
+.project
+.idea/
+.vscode/
+*.log
+*.md
+src/main/resources/application-local.yml
+src/main/resources/application-secret*.yml

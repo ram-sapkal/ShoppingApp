@@ -1,0 +1,87 @@
+server:
+  port: ${SERVER_PORT:8081}
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+    include-exception: false
+  tomcat:
+    max-http-form-post-size: 6MB
+    max-swallow-size: 6MB
+
+spring:
+  application:
+    name: barcode-shop-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/barcodeshop}
+    username: ${DB_USERNAME:barcodeshop_app}
+    password: ${DB_PASSWORD:RAMsapkal@321}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 15
+      minimum-idle: 0             # don't hold idle connections (lets Neon sleep)
+      connection-timeout: 30000   # wait up to 30s for Neon to wake up
+      max-lifetime: 300000        # 5 min — avoid stale connections
+      auto-commit: false
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+        format_sql: false
+        show_sql: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: false
+    locations: classpath:db/migration
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+    default-property-inclusion: NON_NULL
+  servlet:
+    multipart:
+      enabled: false
+
+app:
+  security:
+    aes:
+      key-id: ${APP_AES_KEY_ID:}
+      key-base64: ${APP_AES_KEY_BASE64:}
+      previous-keys: ${APP_AES_PREVIOUS_KEYS:}
+      max-clock-skew-seconds: 300
+      max-encrypted-body-bytes: 6291456 # 6 MB (covers ~2 MB image Base64 + JSON envelope)
+      nonce-cache-max-size: 100000
+    jwt:
+      secret-base64: ${APP_JWT_SECRET_BASE64:}
+      issuer: ${APP_JWT_ISSUER:barcode-shop-api}
+      audience: ${APP_JWT_AUDIENCE:barcode-shop-clients}
+      access-token-minutes: 15
+      refresh-token-days: 7
+    cors:
+      allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:5173}
+    rate-limit:
+      general-per-minute: 120
+      auth-per-minute: 10
+      upload-per-minute: 20
+      max-tracked-clients: 50000
+    auth:
+      max-failed-attempts: 5
+      lockout-minutes: 15
+    image:
+      max-decoded-bytes: 2097152 # 2 MB
+      max-dimension-px: 4096
+      target-full-max-px: 1200
+      target-thumb-max-px: 320
+    bootstrap-admin:
+      name: ${APP_BOOTSTRAP_ADMIN_NAME:Store Admin}
+      email: ${APP_BOOTSTRAP_ADMIN_EMAIL:}
+      password: ${APP_BOOTSTRAP_ADMIN_PASSWORD:}
+
+logging:
+  level:
+    root: INFO
+    com.barcodeshop: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN

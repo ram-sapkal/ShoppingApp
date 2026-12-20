@@ -1,0 +1,45 @@
+# ============================================================
+# Optional local/VPS orchestrator for BOTH separate containers.
+# Zero hardcoded secrets — pass via root .env file or shell env.
+# Run: docker compose --env-file .env up --build
+# ============================================================
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: barcode-shop-backend:latest
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_HOST_PORT:-8081}:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      APP_SECURITY_DEBUG_CRYPTO_ENDPOINTS_ENABLED: "false"
+      SERVER_PORT: "8080"
+      DB_URL: "${DB_URL:?Set DB_URL in .env or environment}"
+      DB_USERNAME: "${DB_USERNAME:?Set DB_USERNAME in .env or environment}"
+      DB_PASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD in .env or environment}"
+      SPRING_FLYWAY_ENABLED: "${SPRING_FLYWAY_ENABLED:-true}"
+      APP_AES_KEY_ID: "${APP_AES_KEY_ID:-v1}"
+      APP_AES_KEY_BASE64: "${APP_AES_KEY_BASE64:?Set APP_AES_KEY_BASE64 in .env or environment}"
+      APP_AES_PREVIOUS_KEYS: "${APP_AES_PREVIOUS_KEYS:-}"
+      APP_JWT_SECRET_BASE64: "${APP_JWT_SECRET_BASE64:?Set APP_JWT_SECRET_BASE64 in .env or environment}"
+      APP_CORS_ALLOWED_ORIGINS: "${APP_CORS_ALLOWED_ORIGINS:?Set APP_CORS_ALLOWED_ORIGINS in .env or environment}"
+      APP_BOOTSTRAP_ADMIN_NAME: "${APP_BOOTSTRAP_ADMIN_NAME:-}"
+      APP_BOOTSTRAP_ADMIN_EMAIL: "${APP_BOOTSTRAP_ADMIN_EMAIL:-}"
+      APP_BOOTSTRAP_ADMIN_PASSWORD: "${APP_BOOTSTRAP_ADMIN_PASSWORD:-}"
+
+  client-web:
+    build:
+      context: ./client-web
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: "${VITE_API_BASE_URL:?Set VITE_API_BASE_URL (e.g. https://api.yourdomain.com or http://localhost:8081)}"
+        VITE_AES_KEY_ID: "${APP_AES_KEY_ID:-v1}"
+        VITE_AES_KEY_BASE64: "${APP_AES_KEY_BASE64:?Set APP_AES_KEY_BASE64 in .env or environment}"
+    image: barcode-shop-client-web:latest
+    restart: unless-stopped
+    ports:
+      - "${CLIENT_WEB_HOST_PORT:-5174}:8080"
+    depends_on:
+      - backend

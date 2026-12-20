@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/authscreen.tsx","./src/components/barcodelookupmodal.tsx","./src/components/productdetailmodal.tsx","./src/components/productvisual.tsx","./src/security/aesgcm.test.ts","./src/security/aesgcm.ts","./src/services/apiclient.ts","./src/services/catalogapi.ts","./src/types/api.ts"],"version":"5.9.3"}
